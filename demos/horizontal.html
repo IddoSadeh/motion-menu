@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Horizontal Scroll</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  .hscroll-wrap{overflow:hidden;min-height:100vh;padding-top:3rem}
+  .hscroll-track{display:flex;gap:1.5rem;padding:2rem 4rem;width:max-content}
+  .hscroll-card{
+    width:380px;height:480px;flex-shrink:0;
+    background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);
+    display:flex;flex-direction:column;justify-content:flex-end;padding:2rem;
+    position:relative;transition:border-color .3s;
+  }
+  .hscroll-card:hover{border-color:var(--accent)}
+  .hscroll-num{position:absolute;top:1.5rem;right:2rem;font-family:'Space Grotesk',sans-serif;font-size:5rem;font-weight:700;color:var(--surface2)}
+  .hscroll-card h3{font-size:1.3rem;font-weight:600;margin-bottom:.5rem}
+  .hscroll-card p{font-size:.8rem;color:var(--muted);line-height:1.6}
+  .spacer{height:30vh;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+</style></head><body>
+<div class="spacer">Scroll down to start horizontal section</div>
+<div class="hscroll-wrap">
+  <div class="demo-label" style="padding:0 4rem"><span></span>Scroll naturally — content moves horizontally</div>
+  <div class="hscroll-track">
+    <div class="hscroll-card"><div class="hscroll-num">01</div><h3>Pinned Section</h3><p>The container sticks to the viewport while the inner track moves horizontally.</p></div>
+    <div class="hscroll-card"><div class="hscroll-num">02</div><h3>Scrubbed Motion</h3><p>Scroll progress maps directly to horizontal position for precise control.</p></div>
+    <div class="hscroll-card"><div class="hscroll-num">03</div><h3>Snap Points</h3><p>Cards can optionally snap to center for a carousel-like feel.</p></div>
+    <div class="hscroll-card"><div class="hscroll-num">04</div><h3>Speed Control</h3><p>Adjust the scroll-to-movement ratio for faster or slower panning.</p></div>
+    <div class="hscroll-card"><div class="hscroll-num">05</div><h3>Responsive</h3><p>Adapts gracefully to any viewport width while maintaining proportions.</p></div>
+    <div class="hscroll-card"><div class="hscroll-num">06</div><h3>Content Rich</h3><p>Works with images, text, videos — any content that benefits from lateral exploration.</p></div>
+  </div>
+</div>
+<div class="spacer">Scroll back up to replay the horizontal section</div>
+<div style="height:50vh"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const track = document.querySelector('.hscroll-track');
+gsap.to(track, {
+  x: () => -(track.scrollWidth - window.innerWidth + 60), ease:'none',
+  scrollTrigger:{ trigger:'.hscroll-wrap', start:'top top', end:()=>'+=' + track.scrollWidth, scrub:1, pin:true }
+});
+</script></body></html>

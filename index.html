@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motion Menu</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Space+Grotesk:wght@400;500;700&display=swap');
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --bg:#08080a;--surface:#111114;--surface2:#19191e;
+      --border:#222228;--text:#eeeef0;--muted:#66666e;
+      --accent:#6c5ce7;--accent2:#00cec9;--accent3:#fd79a8;
+      --radius:14px;
+    }
+    html{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif}
+    body{overflow-x:hidden}
+
+    /* ── Nav ── */
+    .nav{
+      position:sticky;top:0;z-index:100;
+      padding:1.5rem 3rem;
+      display:flex;justify-content:space-between;align-items:center;
+      backdrop-filter:blur(16px);background:rgba(8,8,10,0.7);
+      border-bottom:1px solid var(--border);
+    }
+    .nav-logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:.04em}
+    .nav-logo span{color:var(--accent)}
+    .nav-hint{font-size:.7rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+    /* ── Hero ── */
+    .hero{
+      padding:6rem 3rem 3rem;text-align:center;
+    }
+    .hero h1{
+      font-family:'Space Grotesk',sans-serif;
+      font-size:clamp(2.5rem,6vw,5rem);font-weight:700;
+      letter-spacing:-.02em;line-height:1.1;
+      background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    }
+    .hero p{margin-top:1rem;color:var(--muted);font-size:1rem;max-width:500px;margin-inline:auto;line-height:1.6}
+
+    /* ── Category Filters ── */
+    .filters{
+      padding:1.5rem 3rem;display:flex;gap:.5rem;flex-wrap:wrap;
+      position:sticky;top:65px;z-index:99;
+      backdrop-filter:blur(16px);background:rgba(8,8,10,0.7);
+      border-bottom:1px solid var(--border);
+    }
+    .filter-btn{
+      padding:.45rem 1rem;border-radius:100px;font-size:.7rem;
+      letter-spacing:.08em;text-transform:uppercase;
+      background:transparent;border:1px solid var(--border);
+      color:var(--muted);cursor:pointer;font-family:'Inter',sans-serif;
+      transition:all .25s ease;
+    }
+    .filter-btn:hover,.filter-btn.active{
+      color:var(--text);border-color:var(--accent);background:rgba(108,92,231,.1);
+    }
+
+    /* ── Gallery Grid ── */
+    .gallery{
+      padding:2rem 3rem 6rem;
+      display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.25rem;
+    }
+    .card{
+      background:var(--surface);border:1px solid var(--border);
+      border-radius:var(--radius);overflow:hidden;
+      transition:border-color .3s,transform .3s;
+      cursor:pointer;position:relative;
+    }
+    .card:hover{border-color:var(--accent);transform:translateY(-4px)}
+    .card-preview{
+      height:200px;background:var(--surface2);
+      display:flex;align-items:center;justify-content:center;
+      position:relative;overflow:hidden;
+    }
+    .card-preview-visual{
+      width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+      font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;
+      color:#222;
+    }
+    .card-play{
+      position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+      background:rgba(8,8,10,.6);opacity:0;transition:opacity .3s;
+    }
+    .card:hover .card-play{opacity:1}
+    .card-play-icon{
+      width:56px;height:56px;border-radius:50%;
+      background:var(--accent);display:flex;align-items:center;justify-content:center;
+      transition:transform .3s;
+    }
+    .card:hover .card-play-icon{transform:scale(1.1)}
+    .card-play-icon svg{width:20px;height:20px;fill:var(--text);margin-left:3px}
+    .card-body{padding:1.25rem}
+    .card-cat{
+      font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;
+      color:var(--accent);margin-bottom:.4rem;
+    }
+    .card-title{font-weight:600;font-size:1rem;margin-bottom:.25rem}
+    .card-desc{font-size:.75rem;color:var(--muted);line-height:1.5}
+
+    /* ── Fullscreen Overlay ── */
+    .overlay{
+      position:fixed;inset:0;z-index:1000;
+      background:var(--bg);
+      display:none;flex-direction:column;
+    }
+    .overlay.open{display:flex}
+    .overlay-header{
+      padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;
+      border-bottom:1px solid var(--border);flex-shrink:0;
+      background:var(--bg);
+    }
+    .overlay-title{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1rem}
+    .overlay-cat{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-right:1rem}
+    .overlay-close{
+      width:40px;height:40px;border-radius:50%;
+      background:var(--surface);border:1px solid var(--border);
+      color:var(--text);font-size:1.2rem;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;
+      transition:border-color .3s,background .3s;
+      font-family:'Inter',sans-serif;
+    }
+    .overlay-close:hover{border-color:var(--accent3);background:rgba(253,121,168,.1)}
+    .overlay-frame{flex:1;border:none;width:100%;height:100%}
+
+    /* ── Responsive ── */
+    @media(max-width:700px){
+      .nav,.filters,.hero,.gallery{padding-left:1.5rem;padding-right:1.5rem}
+      .gallery{grid-template-columns:1fr}
+      .filters{top:57px}
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-logo">motion<span>.</span>menu</div>
+    <div class="nav-hint">Click any card to preview</div>
+  </nav>
+
+  <div class="hero">
+    <h1>Pick Your Animations</h1>
+    <p>Browse the catalog below. Click any card to open a live, infinitely scrolling preview you can explore.</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="text">Text</button>
+    <button class="filter-btn" data-filter="scroll">Scroll</button>
+    <button class="filter-btn" data-filter="hover">Hover</button>
+    <button class="filter-btn" data-filter="reveal">Reveal</button>
+    <button class="filter-btn" data-filter="layout">Layout</button>
+  </div>
+
+  <div class="gallery" id="gallery"></div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay">
+    <div class="overlay-header">
+      <div style="display:flex;align-items:center">
+        <span class="overlay-cat" id="overlay-cat"></span>
+        <span class="overlay-title" id="overlay-title"></span>
+      </div>
+      <button class="overlay-close" id="overlay-close">&times;</button>
+    </div>
+    <iframe class="overlay-frame" id="overlay-frame"></iframe>
+  </div>
+
+  <script>
+    const demos = [
+      // Text
+      { id:'line-reveal',   cat:'text',   title:'Line Slide Up',         desc:'Lines of text slide up from below with staggered timing.' },
+      { id:'word-fade',     cat:'text',   title:'Word-by-Word Fade',     desc:'Each word fades in and rises individually for a flowing entrance.' },
+      { id:'char-rotate',   cat:'text',   title:'Character Rotation',    desc:'Characters rotate in from below on the X axis one by one.' },
+      { id:'text-highlight',cat:'text',   title:'Scroll-Linked Highlight',desc:'Words illuminate as you scroll, like a reading progress indicator.' },
+      { id:'text-scramble', cat:'text',   title:'Text Scramble',         desc:'Characters scramble through random symbols before decoding — like cracking a cipher.' },
+      { id:'typewriter',    cat:'text',   title:'Typewriter',            desc:'Text types out character by character with a blinking cursor. Can cycle through phrases.' },
+      { id:'counter',       cat:'text',   title:'Number Counter',        desc:'Statistics count up from zero with eased timing.' },
+      // Scroll
+      { id:'parallax',      cat:'scroll', title:'Parallax Depth',        desc:'Images move slower than the page as you scroll, creating an illusion of 3D depth.' },
+      { id:'horizontal',    cat:'scroll', title:'Horizontal Scroll',     desc:'Vertical scrolling drives horizontal card movement in a pinned section.' },
+      { id:'scale-pin',     cat:'scroll', title:'Scale on Scroll',       desc:'Text and shapes grow and rotate as scroll progress increases.' },
+      { id:'card-stack',    cat:'scroll', title:'Card Stack',            desc:'Cards stack on top of each other as you scroll, with scale and rotation effects.' },
+      { id:'sticky-stack',  cat:'scroll', title:'Sticky Stack',          desc:'Sections stick and stack as you scroll — layered, app-like feel.' },
+      { id:'zoom-through',  cat:'scroll', title:'Zoom Through',          desc:'Fly through layers of content that scale up and vanish like dimensional portals.' },
+      // Hover
+      { id:'magnetic-btn',  cat:'hover',  title:'Magnetic Buttons',      desc:'Buttons attract toward the cursor with elastic snap-back.' },
+      { id:'tilt-card',     cat:'hover',  title:'3D Hover Tilt',         desc:'Cards rotate in 3D following the cursor with a glow spotlight.' },
+      { id:'card-flip',     cat:'hover',  title:'3D Card Flip',          desc:'Cards flip in 3D to reveal content on the back — great for bios or features.' },
+      { id:'elastic-hover', cat:'hover',  title:'Elastic & Spring',      desc:'Squish, stretch, wobble, and bounce with satisfying spring physics.' },
+      { id:'cursor-trail',  cat:'hover',  title:'Cursor Trail',          desc:'A cascade of dots, glowing orbs, or rainbow particles follows your cursor.' },
+      { id:'image-compare', cat:'hover',  title:'Before / After Slider', desc:'Drag a handle to compare two states — design iterations, filters, or modes.' },
+      // Reveal
+      { id:'stagger-grid',  cat:'reveal', title:'Stagger Grid',          desc:'Grid items appear in a wave pattern with randomized delays.' },
+      { id:'clip-wipe',     cat:'reveal', title:'Clip-Path Wipe',        desc:'Content reveals via horizontal or vertical wipe using CSS clip-path.' },
+      { id:'clip-circle',   cat:'reveal', title:'Clip-Path Circle',      desc:'A circle expands from any origin point to reveal content underneath.' },
+      { id:'clip-diagonal', cat:'reveal', title:'Clip-Path Diagonal',    desc:'Diagonal sweeps, diamonds, and chevrons reveal content geometrically.' },
+      { id:'blur-reveal',   cat:'reveal', title:'Blur to Focus',         desc:'Content transitions from heavily blurred to sharp — dreamy, cinematic entrance.' },
+      { id:'split-screen',  cat:'reveal', title:'Split Screen',          desc:'Two halves slide apart like opening curtains to reveal content behind.' },
+      { id:'morph',         cat:'reveal', title:'Shape Morph',           desc:'SVG paths smoothly interpolate between geometric shapes.' },
+      { id:'text-draw',     cat:'reveal', title:'SVG Line Draw',         desc:'Paths animate their stroke like watching a hand sketch the design in real time.' },
+      { id:'glitch',        cat:'reveal', title:'Glitch Effect',         desc:'Digital distortion — subtle ambient glitch, intense hover corruption, scanlines.' },
+      // Layout
+      { id:'marquee',       cat:'layout', title:'Marquee / Ticker',      desc:'Infinite horizontal text loops that accelerate with scroll velocity.' },
+      { id:'gradient-shift', cat:'layout', title:'Gradient Shift',       desc:'Morphing gradients, floating mesh blobs, aurora effects — living color backgrounds.' },
+      { id:'accordion',     cat:'layout', title:'Smooth Accordion',      desc:'Panels expand and collapse with spring-like easing.' },
+    ];
+
+    const catColors = { text:'var(--accent)', scroll:'var(--accent2)', hover:'var(--accent3)', reveal:'#f39c12', layout:'#a29bfe' };
+    const catLabels = { text:'Text', scroll:'Scroll', hover:'Hover & Interaction', reveal:'Reveal & Transition', layout:'Layout & Ambient' };
+
+    // Build gallery
+    const gallery = document.getElementById('gallery');
+    demos.forEach(d => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.dataset.cat = d.cat;
+      card.dataset.id = d.id;
+      card.innerHTML = `
+        <div class="card-preview">
+          <div class="card-preview-visual">${d.title.split(' ')[0]}</div>
+          <div class="card-play">
+            <div class="card-play-icon">
+              <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat" style="color:${catColors[d.cat]||'var(--accent)'}">${d.cat}</div>
+          <div class="card-title">${d.title}</div>
+          <div class="card-desc">${d.desc}</div>
+        </div>`;
+      card.addEventListener('click', () => openOverlay(d));
+      gallery.appendChild(card);
+    });
+
+    // Filters
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.card').forEach(c => {
+          c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none';
+        });
+      });
+    });
+
+    // Overlay
+    const overlay = document.getElementById('overlay');
+    const frame = document.getElementById('overlay-frame');
+    function openOverlay(d) {
+      document.getElementById('overlay-cat').textContent = d.cat;
+      document.getElementById('overlay-title').textContent = d.title;
+      frame.src = `demos/${d.id}.html`;
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    document.getElementById('overlay-close').addEventListener('click', () => {
+      overlay.classList.remove('open');
+      frame.src = '';
+      document.body.style.overflow = '';
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && overlay.classList.contains('open')) {
+        overlay.classList.remove('open');
+        frame.src = '';
+        document.body.style.overflow = '';
+      }
+    });
+  </script>
+</body>
+</html>

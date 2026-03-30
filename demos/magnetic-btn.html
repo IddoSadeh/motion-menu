@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Magnetic Buttons</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  .btn-row{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:center}
+  .mag-btn{
+    position:relative;display:inline-flex;align-items:center;justify-content:center;
+    padding:1.2rem 3rem;border-radius:100px;
+    font-size:.9rem;font-weight:500;letter-spacing:.05em;
+    cursor:pointer;text-decoration:none;color:var(--text);
+    overflow:hidden;
+  }
+  .mag-btn span{position:relative;z-index:1}
+  .mag-btn .bg{position:absolute;inset:0;border-radius:inherit;transform:scale(0);opacity:0;transition:transform .5s ease,opacity .5s ease}
+  .mag-btn:hover .bg{transform:scale(1);opacity:1}
+  .fill{background:var(--accent);border:none}
+  .fill .bg{background:var(--accent3)}
+  .outline{background:transparent;border:1px solid var(--border)}
+  .outline .bg{background:var(--surface2)}
+  .glow{background:transparent;border:1px solid var(--accent2);box-shadow:0 0 20px rgba(0,206,201,.15)}
+  .glow .bg{background:rgba(0,206,201,.1)}
+  .ghost{background:transparent;border:1px solid var(--muted)}
+  .ghost .bg{background:rgba(255,255,255,.05)}
+  .bold{background:var(--accent3);border:none;font-weight:700;font-size:1rem;padding:1.4rem 3.5rem}
+  .bold .bg{background:var(--accent)}
+</style></head><body>
+<div class="demo-intro">
+  <h2>Magnetic Buttons</h2>
+  <p>Buttons attract toward the cursor on hover, with elastic snap-back and expanding background fills.</p>
+  <div class="arrow"></div>
+</div>
+<div class="demo-block"><div class="demo-label"><span></span>Move your mouse near the buttons</div>
+  <div class="btn-row">
+    <a class="mag-btn fill"><div class="bg"></div><span>Get Started</span></a>
+    <a class="mag-btn outline"><div class="bg"></div><span>Learn More</span></a>
+    <a class="mag-btn glow"><div class="bg"></div><span>Explore</span></a>
+  </div>
+</div>
+<div class="demo-block"><div class="demo-label"><span></span>Different styles</div>
+  <div class="btn-row">
+    <a class="mag-btn ghost"><div class="bg"></div><span>Ghost Button</span></a>
+    <a class="mag-btn bold"><div class="bg"></div><span>Bold CTA</span></a>
+    <a class="mag-btn outline"><div class="bg"></div><span>Secondary</span></a>
+  </div>
+</div>
+<div class="demo-block"><div class="demo-label"><span></span>Try moving fast between them</div>
+  <div class="btn-row">
+    <a class="mag-btn fill"><div class="bg"></div><span>Subscribe</span></a>
+    <a class="mag-btn glow"><div class="bg"></div><span>Contact Us</span></a>
+    <a class="mag-btn bold"><div class="bg"></div><span>View Pricing</span></a>
+    <a class="mag-btn ghost"><div class="bg"></div><span>Documentation</span></a>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+document.querySelectorAll('.mag-btn').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const r = btn.getBoundingClientRect();
+    gsap.to(btn, { x:(e.clientX-r.left-r.width/2)*.35, y:(e.clientY-r.top-r.height/2)*.35, duration:.3, ease:'power2.out' });
+  });
+  btn.addEventListener('mouseleave', () => {
+    gsap.to(btn, { x:0, y:0, duration:.6, ease:'elastic.out(1,0.4)' });
+  });
+});
+</script></body></html>

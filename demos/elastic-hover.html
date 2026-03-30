@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Elastic Hover</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  .elastic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .elastic-card{
+    aspect-ratio:4/5;background:var(--surface);border-radius:var(--radius);
+    border:1px solid var(--border);overflow:hidden;
+    display:flex;flex-direction:column;justify-content:flex-end;padding:2rem;
+    position:relative;cursor:pointer;
+  }
+  .elastic-card h3{font-size:1.1rem;font-weight:600}
+  .elastic-card p{font-size:.75rem;color:var(--muted);margin-top:.3rem}
+  .elastic-card .card-bg{
+    position:absolute;inset:0;opacity:0;transition:opacity .4s;
+    pointer-events:none;
+  }
+  .elastic-card:hover .card-bg{opacity:1}
+
+  .stretch-row{display:flex;gap:1.5rem;flex-wrap:wrap}
+  .stretch-item{
+    padding:1.5rem 3rem;border-radius:var(--radius);
+    background:var(--surface);border:1px solid var(--border);
+    font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:600;
+    cursor:pointer;
+  }
+  .wobble-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .wobble-item{
+    aspect-ratio:1;background:var(--surface);border-radius:var(--radius);
+    border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;
+    color:var(--border);cursor:pointer;transition:border-color .2s;
+  }
+  .wobble-item:hover{border-color:var(--accent)}
+  @media(max-width:700px){.elastic-grid{grid-template-columns:1fr}.wobble-grid{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<div class="demo-intro">
+  <h2>Elastic & Spring Hover</h2>
+  <p>Elements that squish, stretch, and bounce with satisfying spring physics when you interact with them.</p>
+  <div class="arrow"></div>
+</div>
+<div class="demo-block"><div class="demo-label"><span></span>Cards with scale bounce on hover</div>
+  <div class="elastic-grid">
+    <div class="elastic-card" data-hover="scale">
+      <div class="card-bg" style="background:linear-gradient(135deg,rgba(108,92,231,.1),transparent)"></div>
+      <h3>Scale Bounce</h3><p>Elastic scale on enter and leave</p>
+    </div>
+    <div class="elastic-card" data-hover="lift">
+      <div class="card-bg" style="background:linear-gradient(135deg,rgba(0,206,201,.1),transparent)"></div>
+      <h3>Lift & Shadow</h3><p>Rises up with a growing shadow</p>
+    </div>
+    <div class="elastic-card" data-hover="push">
+      <div class="card-bg" style="background:linear-gradient(135deg,rgba(253,121,168,.1),transparent)"></div>
+      <h3>Push Down</h3><p>Compresses like a button press</p>
+    </div>
+  </div>
+</div>
+<div class="demo-block"><div class="demo-label"><span></span>Stretch and skew on hover</div>
+  <div class="stretch-row">
+    <div class="stretch-item" data-hover="stretch-x">Stretch X</div>
+    <div class="stretch-item" data-hover="stretch-y">Stretch Y</div>
+    <div class="stretch-item" data-hover="skew">Skew</div>
+    <div class="stretch-item" data-hover="rotate">Rotate</div>
+  </div>
+</div>
+<div class="demo-block"><div class="demo-label"><span></span>Wobble jelly effect</div>
+  <div class="wobble-grid">
+    <div class="wobble-item" data-hover="wobble">A</div>
+    <div class="wobble-item" data-hover="wobble">B</div>
+    <div class="wobble-item" data-hover="wobble">C</div>
+    <div class="wobble-item" data-hover="wobble">D</div>
+    <div class="wobble-item" data-hover="wobble">E</div>
+    <div class="wobble-item" data-hover="wobble">F</div>
+    <div class="wobble-item" data-hover="wobble">G</div>
+    <div class="wobble-item" data-hover="wobble">H</div>
+  </div>
+</div>
+<div style="height:30vh"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const effects = {
+  scale: {
+    enter: el => gsap.to(el, {scale:1.05, duration:.4, ease:'elastic.out(1,0.4)'}),
+    leave: el => gsap.to(el, {scale:1, duration:.5, ease:'elastic.out(1,0.3)'})
+  },
+  lift: {
+    enter: el => gsap.to(el, {y:-10, boxShadow:'0 20px 40px rgba(0,0,0,.3)', duration:.4, ease:'power2.out'}),
+    leave: el => gsap.to(el, {y:0, boxShadow:'0 0px 0px rgba(0,0,0,0)', duration:.5, ease:'elastic.out(1,0.4)'})
+  },
+  push: {
+    enter: el => gsap.to(el, {scale:0.95, duration:.15, ease:'power2.in'}),
+    leave: el => gsap.to(el, {scale:1, duration:.5, ease:'elastic.out(1,0.3)'})
+  },
+  'stretch-x': {
+    enter: el => gsap.to(el, {scaleX:1.15, scaleY:0.92, duration:.3, ease:'power2.out'}),
+    leave: el => gsap.to(el, {scaleX:1, scaleY:1, duration:.6, ease:'elastic.out(1,0.3)'})
+  },
+  'stretch-y': {
+    enter: el => gsap.to(el, {scaleY:1.15, scaleX:0.92, duration:.3, ease:'power2.out'}),
+    leave: el => gsap.to(el, {scaleX:1, scaleY:1, duration:.6, ease:'elastic.out(1,0.3)'})
+  },
+  skew: {
+    enter: el => gsap.to(el, {skewX:-5, duration:.3, ease:'power2.out'}),
+    leave: el => gsap.to(el, {skewX:0, duration:.6, ease:'elastic.out(1,0.3)'})
+  },
+  rotate: {
+    enter: el => gsap.to(el, {rotation:5, scale:1.05, duration:.3, ease:'power2.out'}),
+    leave: el => gsap.to(el, {rotation:0, scale:1, duration:.6, ease:'elastic.out(1,0.3)'})
+  },
+  wobble: {
+    enter: el => {
+      gsap.timeline()
+        .to(el, {scaleX:1.15, scaleY:0.85, duration:.1, ease:'power2.out'})
+        .to(el, {scaleX:0.9, scaleY:1.1, duration:.1, ease:'power2.out'})
+        .to(el, {scaleX:1.05, scaleY:0.95, duration:.1, ease:'power2.out'})
+        .to(el, {scaleX:1, scaleY:1, duration:.3, ease:'elastic.out(1,0.3)'});
+    },
+    leave: el => gsap.to(el, {scaleX:1, scaleY:1, duration:.4, ease:'power2.out'})
+  }
+};
+
+document.querySelectorAll('[data-hover]').forEach(el => {
+  const fx = effects[el.dataset.hover];
+  if (fx) {
+    el.addEventListener('mouseenter', () => fx.enter(el));
+    el.addEventListener('mouseleave', () => fx.leave(el));
+  }
+});
+</script></body></html>

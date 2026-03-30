@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Card Stack</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  .stack-viewport{
+    height:100vh;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .stack-card{
+    position:absolute;width:min(540px,85vw);min-height:320px;
+    border-radius:var(--radius);padding:3rem;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    will-change:transform;
+    box-shadow:0 10px 40px rgba(0,0,0,.4);
+  }
+  .stack-card h3{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:.5rem}
+  .stack-card p{font-size:.85rem;line-height:1.6;opacity:.85}
+  .stack-card .num{position:absolute;top:2rem;right:2.5rem;font-family:'Space Grotesk',sans-serif;font-size:3.5rem;font-weight:700;opacity:.15}
+</style></head><body>
+<div class="demo-intro">
+  <h2>Card Stack</h2>
+  <p>The front card peels away as you scroll, revealing the next card behind it. The view stays pinned so you see the full animation.</p>
+  <div class="arrow"></div>
+</div>
+
+<div class="stack-viewport">
+  <div class="stack-card" style="background:linear-gradient(135deg,#6c5ce7,#a29bfe)">
+    <div class="num">01</div><h3>Strategy</h3><p>Define the vision, map the journey, align every stakeholder toward a shared outcome.</p>
+  </div>
+  <div class="stack-card" style="background:linear-gradient(135deg,#00cec9,#55efc4)">
+    <div class="num">02</div><h3>Design</h3><p>Shape every pixel with intention. Craft interfaces that feel inevitable.</p>
+  </div>
+  <div class="stack-card" style="background:linear-gradient(135deg,#fd79a8,#e84393)">
+    <div class="num">03</div><h3>Develop</h3><p>Build with performance in mind. Every animation earns its place.</p>
+  </div>
+  <div class="stack-card" style="background:linear-gradient(135deg,#f39c12,#fdcb6e)">
+    <div class="num">04</div><h3>Launch</h3><p>Ship with confidence. Monitor, iterate, and evolve the experience.</p>
+  </div>
+  <div class="stack-card" style="background:linear-gradient(135deg,#a29bfe,#6c5ce7)">
+    <div class="num">05</div><h3>Iterate</h3><p>Measure, learn, refine. The best experiences are never truly finished.</p>
+  </div>
+</div>
+
+<div style="height:30vh"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+const cards = gsap.utils.toArray('.stack-card');
+const n = cards.length;
+
+cards.forEach((card, i) => {
+  gsap.set(card, {
+    zIndex: n - i,
+    y: i * 8,
+    scale: 1 - i * 0.03,
+  });
+});
+
+const tl = gsap.timeline({
+  scrollTrigger: {
+    trigger: '.stack-viewport',
+    start: 'top 10%',
+    end: `+=${n * 500}`,  // 500px of scroll per card transition
+    scrub: 0.4,
+    pin: true,
+    pinSpacing: true,
+  }
+});
+
+const dur = 1;
+const gap = 0.2;
+
+for (let i = 0; i < n - 1; i++) {
+  const time = i * (dur + gap);
+
+  tl.to(cards[i], {
+    yPercent: -80, scale: 0.85, opacity: 0,
+    duration: dur, ease: 'power2.in',
+  }, time);
+
+  tl.to(cards[i + 1], {
+    y: 0, scale: 1, duration: dur, ease: 'power2.out',
+  }, time);
+
+  for (let j = i + 2; j < n; j++) {
+    const depth = j - (i + 1);
+    tl.to(cards[j], {
+      y: depth * 8, scale: 1 - depth * 0.03,
+      duration: dur, ease: 'power2.out',
+    }, time);
+  }
+}
+</script></body></html>

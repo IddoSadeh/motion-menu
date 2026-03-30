@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Card Flip</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  .flip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .flip-card{perspective:800px;cursor:pointer;aspect-ratio:4/5}
+  .flip-inner{
+    position:relative;width:100%;height:100%;
+    transition:transform .7s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d;
+  }
+  .flip-card:hover .flip-inner,.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+  .flip-front,.flip-back{
+    position:absolute;inset:0;border-radius:var(--radius);
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    display:flex;flex-direction:column;justify-content:flex-end;padding:2rem;
+    border:1px solid var(--border);
+  }
+  .flip-front{background:var(--surface)}
+  .flip-back{background:var(--surface2);transform:rotateY(180deg)}
+  .flip-front h3{font-size:1.2rem;font-weight:600}
+  .flip-front p{font-size:.75rem;color:var(--muted);margin-top:.3rem}
+  .flip-back h3{font-size:1rem;font-weight:600;color:var(--accent);margin-bottom:.5rem}
+  .flip-back p{font-size:.8rem;color:var(--muted);line-height:1.6}
+  .flip-icon{position:absolute;top:1.5rem;right:1.5rem;font-size:2rem;opacity:.15}
+  .flip-hint{font-size:.65rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:1.5rem;text-align:center}
+  @media(max-width:700px){.flip-grid{grid-template-columns:1fr}}
+</style></head><body>
+<div class="demo-intro">
+  <h2>3D Card Flip</h2>
+  <p>Cards flip in 3D space on hover, revealing different content on the back. Great for team bios, feature details, or pricing tiers.</p>
+  <div class="arrow"></div>
+</div>
+<div class="demo-block"><div class="demo-label"><span></span>Hover to flip</div>
+  <div class="flip-grid">
+    <div class="flip-card"><div class="flip-inner">
+      <div class="flip-front"><div class="flip-icon">01</div><h3>Strategy</h3><p>Hover to learn more</p></div>
+      <div class="flip-back"><h3>Strategy</h3><p>We map user journeys, audit existing flows, and define animation requirements before writing a single line of code.</p></div>
+    </div></div>
+    <div class="flip-card"><div class="flip-inner">
+      <div class="flip-front"><div class="flip-icon">02</div><h3>Design</h3><p>Hover to learn more</p></div>
+      <div class="flip-back"><h3>Design</h3><p>Motion storyboards and interaction prototypes in Figma, refined until every transition feels intentional and effortless.</p></div>
+    </div></div>
+    <div class="flip-card"><div class="flip-inner">
+      <div class="flip-front"><div class="flip-icon">03</div><h3>Develop</h3><p>Hover to learn more</p></div>
+      <div class="flip-back"><h3>Develop</h3><p>GSAP, Three.js, and custom shaders — production-grade code that performs on every device and browser.</p></div>
+    </div></div>
+  </div>
+  <div class="flip-hint">Hover over any card to flip it</div>
+</div>
+<div class="demo-block"><div class="demo-label"><span></span>Team bios example</div>
+  <div class="flip-grid">
+    <div class="flip-card"><div class="flip-inner">
+      <div class="flip-front" style="background:linear-gradient(135deg,#1a1a2e,#16213e)"><h3>Alex Chen</h3><p>Creative Director</p></div>
+      <div class="flip-back"><h3>Alex Chen</h3><p>10 years in motion design. Previously at AKQA and R/GA. Believes every interface should feel alive.</p></div>
+    </div></div>
+    <div class="flip-card"><div class="flip-inner">
+      <div class="flip-front" style="background:linear-gradient(135deg,#2d1b69,#11998e)"><h3>Sarah Kim</h3><p>Lead Developer</p></div>
+      <div class="flip-back"><h3>Sarah Kim</h3><p>Full-stack with a passion for WebGL. Contributor to Three.js. Makes impossible animations run at 60fps.</p></div>
+    </div></div>
+    <div class="flip-card"><div class="flip-inner">
+      <div class="flip-front" style="background:linear-gradient(135deg,#0f0c29,#302b63)"><h3>Marcus Lee</h3><p>UX Engineer</p></div>
+      <div class="flip-back"><h3>Marcus Lee</h3><p>Bridge between design and engineering. Prototypes in code, thinks in systems, ships with polish.</p></div>
+    </div></div>
+  </div>
+</div>
+<div style="height:30vh"></div>
+</body></html>

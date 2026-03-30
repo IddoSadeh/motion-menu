@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Stagger Grid</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  .sg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .sg-tile{
+    aspect-ratio:1;background:var(--surface);border-radius:var(--radius);
+    border:1px solid var(--border);
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    transition:border-color .3s,background .3s;
+  }
+  .sg-tile:hover{border-color:var(--accent);background:var(--surface2)}
+  .sg-tile .num{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;color:var(--border);transition:color .3s}
+  .sg-tile:hover .num{color:var(--accent)}
+  .sg-tile .lbl{font-size:.6rem;color:var(--muted);margin-top:.4rem;letter-spacing:.1em;text-transform:uppercase}
+  .sg-variant-label{font-size:.75rem;color:var(--muted);margin-bottom:1.5rem;letter-spacing:.08em}
+  @media(max-width:600px){.sg-grid{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+
+<div class="demo-intro">
+  <h2>Stagger Grid</h2>
+  <p>Grid items appear in a wave pattern with staggered delays. Scroll down to trigger, scroll back up to see them disappear and re-trigger.</p>
+  <div class="arrow"></div>
+</div>
+
+<div class="demo-block" style="min-height:120vh">
+  <div class="demo-label"><span></span>Random order stagger</div>
+  <div class="sg-variant-label">Items appear in random order, creating organic movement</div>
+  <div class="sg-grid" data-from="random"></div>
+</div>
+
+<div class="demo-block" style="min-height:120vh">
+  <div class="demo-label"><span></span>Center-out stagger</div>
+  <div class="sg-variant-label">Items ripple outward from the center of the grid</div>
+  <div class="sg-grid" data-from="center"></div>
+</div>
+
+<div class="demo-block" style="min-height:120vh">
+  <div class="demo-label"><span></span>Edges-in stagger</div>
+  <div class="sg-variant-label">Items appear from the edges inward, collapsing to center</div>
+  <div class="sg-grid" data-from="edges"></div>
+</div>
+
+<div class="demo-block" style="min-height:120vh">
+  <div class="demo-label"><span></span>Sequential left-to-right stagger</div>
+  <div class="sg-variant-label">Classic sequential entrance from first to last</div>
+  <div class="sg-grid" data-from="start"></div>
+</div>
+
+<div style="height:40vh"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const labels = ['Fade','Slide','Scale','Rotate','Blur','Flip','Bounce','Wipe','Morph','Glow','Pulse','Drift','Swing','Pop','Zoom','Float'];
+document.querySelectorAll('.sg-grid').forEach(grid => {
+  labels.forEach((l,i) => {
+    const t = document.createElement('div'); t.className='sg-tile';
+    t.innerHTML=`<div class="num">${String(i+1).padStart(2,'0')}</div><div class="lbl">${l}</div>`;
+    grid.appendChild(t);
+  });
+
+  const tiles = grid.querySelectorAll('.sg-tile');
+
+  gsap.from(tiles, {
+    opacity:0, y:50, scale:.85, duration:1,
+    stagger:{amount:1.2, from:grid.dataset.from||'random'},
+    ease:'back.out(1)',
+    scrollTrigger:{
+      trigger:grid,
+      start:'top 85%',   // start earlier so items appear sooner
+      end:'bottom 10%',  // much wider zone so items stay visible longer
+      toggleActions:'play reverse play reverse'
+    }
+  });
+});
+</script></body></html>

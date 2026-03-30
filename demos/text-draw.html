@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>SVG Draw</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  .draw-section{overflow:hidden}
+  .draw-container{display:flex;justify-content:center;align-items:center}
+  .draw-svg{max-width:700px;width:100%}
+  .draw-svg path,.draw-svg line,.draw-svg circle,.draw-svg rect,.draw-svg polyline,.draw-svg polygon{
+    fill:none;stroke-linecap:round;stroke-linejoin:round;
+  }
+  .draw-sub{font-size:.8rem;color:var(--muted);margin-top:1.5rem;text-align:center}
+</style></head><body>
+<div class="demo-intro">
+  <h2>SVG Line Draw</h2>
+  <p>SVG paths draw on screen scrubbed to scroll. The section pins so the drawing stays visible until the pen finishes.</p>
+  <div class="arrow"></div>
+</div>
+
+<!-- Each section is pinned so the SVG stays in view during the full draw -->
+
+<div class="draw-section"><div class="demo-label" style="padding:2rem 4rem"><span></span>Shapes draw one after another — pinned in view</div>
+  <div class="draw-container">
+    <svg class="draw-svg" viewBox="0 0 400 200">
+      <circle cx="70" cy="100" r="50" stroke="var(--accent)" stroke-width="2" class="draw-path"/>
+      <rect x="150" y="50" width="100" height="100" stroke="var(--accent2)" stroke-width="2" class="draw-path"/>
+      <polygon points="350,50 400,150 300,150" stroke="var(--accent3)" stroke-width="2" class="draw-path"/>
+    </svg>
+  </div>
+  <div class="draw-sub">Circle → Square → Triangle</div>
+</div>
+
+<div class="draw-section"><div class="demo-label" style="padding:2rem 4rem"><span></span>Flowing waves</div>
+  <div class="draw-container">
+    <svg class="draw-svg" viewBox="0 0 500 200">
+      <path d="M10,100 C80,10 150,10 200,100 C250,190 320,190 400,100 C440,55 480,55 490,100" stroke="var(--accent)" stroke-width="2.5" class="draw-path"/>
+      <path d="M10,120 C80,40 150,40 200,120 C250,200 320,200 400,120 C440,75 480,75 490,120" stroke="var(--accent2)" stroke-width="1.5" class="draw-path"/>
+      <path d="M10,140 Q130,60 250,140 Q370,220 490,140" stroke="var(--accent3)" stroke-width="1" class="draw-path"/>
+    </svg>
+  </div>
+  <div class="draw-sub">Three parallel waves drawing in sequence</div>
+</div>
+
+<div class="draw-section"><div class="demo-label" style="padding:2rem 4rem"><span></span>Icons sketching in</div>
+  <div class="draw-container">
+    <svg class="draw-svg" viewBox="0 0 500 120">
+      <polygon points="30,20 30,100 90,60" stroke="var(--accent)" stroke-width="2" class="draw-path"/>
+      <polygon points="160,20 172,55 210,55 180,75 190,110 160,90 130,110 140,75 110,55 148,55" stroke="var(--accent2)" stroke-width="2" class="draw-path"/>
+      <path d="M280,45 C280,25 310,20 310,45 C310,70 280,90 280,90 C280,90 250,70 250,45 C250,20 280,25 280,45Z" stroke="var(--accent3)" stroke-width="2" class="draw-path"/>
+      <polyline points="380,20 365,65 390,60 370,110" stroke="#f39c12" stroke-width="2.5" class="draw-path"/>
+      <circle cx="460" cy="60" r="35" stroke="var(--accent)" stroke-width="2" class="draw-path"/>
+      <polyline points="440,60 455,75 480,45" stroke="var(--accent2)" stroke-width="2.5" class="draw-path"/>
+    </svg>
+  </div>
+  <div class="draw-sub">Play → Star → Heart → Lightning → Checkmark</div>
+</div>
+
+<div class="draw-section"><div class="demo-label" style="padding:2rem 4rem"><span></span>Signature</div>
+  <div class="draw-container">
+    <svg class="draw-svg" viewBox="0 0 500 150">
+      <path d="M20,120 C40,30 60,30 80,80 C100,130 120,20 160,80 C180,120 200,40 240,80 C260,100 280,60 320,80 C360,100 380,50 420,70 C440,80 460,90 490,60"
+        stroke="var(--text)" stroke-width="2" class="draw-path"/>
+      <line x1="20" y1="138" x2="490" y2="138" stroke="var(--muted)" stroke-width="0.5" class="draw-path"/>
+    </svg>
+  </div>
+  <div class="draw-sub">Signature with underline</div>
+</div>
+
+<div style="height:30vh"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+document.querySelectorAll('.draw-section').forEach(section => {
+  const paths = Array.from(section.querySelectorAll('.draw-path'));
+  if (!paths.length) return;
+
+  const lengths = paths.map(p => p.getTotalLength());
+  const totalLen = lengths.reduce((a, b) => a + b, 0);
+
+  // Initial state: stroke fully hidden
+  paths.forEach((path, i) => {
+    gsap.set(path, { strokeDasharray: lengths[i], strokeDashoffset: lengths[i] });
+  });
+
+  // Scrubbed timeline, pinned so the SVG stays visible
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: section,
+      start: 'top 15%',
+      end: '+=600',   // 600px of scroll to complete the draw
+      scrub: 0.3,
+      pin: true,       // pin the section in place during draw
+      pinSpacing: true,
+    }
+  });
+
+  // Sequential draw — each path duration proportional to its length
+  let offset = 0;
+  paths.forEach((path, i) => {
+    const dur = lengths[i] / totalLen;
+    tl.to(path, { strokeDashoffset: 0, duration: dur, ease: 'none' }, offset);
+    offset += dur;
+  });
+});
+</script></body></html>

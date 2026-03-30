@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Glitch Effect</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  /* ── Ambient glitch — CSS only, lightweight ── */
+  .glitch-text{
+    font-family:'Space Grotesk',sans-serif;font-size:clamp(3rem,8vw,7rem);
+    font-weight:900;text-transform:uppercase;position:relative;
+    display:inline-block;
+  }
+  .glitch-text::before,.glitch-text::after{
+    content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%;
+    overflow:hidden;
+  }
+  .glitch-text::before{
+    color:var(--accent);
+    animation:g1 4s infinite steps(2);
+  }
+  .glitch-text::after{
+    color:var(--accent3);
+    animation:g2 3s infinite steps(2);
+  }
+  @keyframes g1{
+    0%,88%,100%{clip-path:inset(0);transform:translate(0)}
+    89%{clip-path:inset(15% 0 60% 0);transform:translate(-6px,2px)}
+    90%{clip-path:inset(55% 0 15% 0);transform:translate(4px,-2px)}
+    91%{clip-path:inset(30% 0 45% 0);transform:translate(-3px,1px)}
+    92%{clip-path:inset(65% 0 10% 0);transform:translate(5px,-1px)}
+    93%{clip-path:inset(0);transform:translate(0)}
+  }
+  @keyframes g2{
+    0%,85%,100%{clip-path:inset(0);transform:translate(0)}
+    86%{clip-path:inset(40% 0 25% 0);transform:translate(6px,3px)}
+    87%{clip-path:inset(10% 0 70% 0);transform:translate(-5px,-2px)}
+    88%{clip-path:inset(70% 0 5% 0);transform:translate(3px,2px)}
+    89%{clip-path:inset(0);transform:translate(0)}
+  }
+
+  /* ── Hover glitch buttons ── */
+  .glitch-btn{
+    font-family:'Space Grotesk',sans-serif;font-size:clamp(1.5rem,4vw,3rem);
+    font-weight:700;text-transform:uppercase;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:1.2rem 2.5rem;min-width:200px;text-align:center;
+    border:1px solid var(--border);border-radius:var(--radius);
+    transition:border-color .3s;position:relative;overflow:hidden;
+    background:var(--surface);
+  }
+  .glitch-btn:hover{border-color:var(--accent3)}
+  .glitch-btn .glitch-clone{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    pointer-events:none;opacity:0;will-change:transform;
+  }
+
+  /* ── Scanlines ── */
+  .scan-wrap{position:relative;display:inline-block}
+  .scan-wrap::after{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(
+      0deg,
+      transparent 0px, transparent 2px,
+      rgba(255,255,255,.04) 2px, rgba(255,255,255,.04) 3px
+    );
+    animation:scanmove 6s linear infinite;
+  }
+  @keyframes scanmove{0%{background-position:0 0}100%{background-position:0 150px}}
+  .scan-text{
+    font-family:'Space Grotesk',sans-serif;font-size:clamp(2.5rem,6vw,5rem);
+    font-weight:700;text-transform:uppercase;padding:.5rem 1rem;
+  }
+
+  /* ── Chromatic aberration (RGB split) ── */
+  .chroma-wrap{position:relative;display:inline-block}
+  .chroma-base{
+    font-family:'Space Grotesk',sans-serif;font-size:clamp(2.5rem,6vw,5rem);
+    font-weight:900;text-transform:uppercase;
+  }
+  .chroma-layer{
+    position:absolute;top:0;left:0;
+    font-family:'Space Grotesk',sans-serif;font-size:clamp(2.5rem,6vw,5rem);
+    font-weight:900;text-transform:uppercase;
+    pointer-events:none;will-change:transform;
+  }
+
+  .demo-block{min-height:100vh}
+</style></head><body>
+<div class="demo-intro">
+  <h2>Glitch Effect</h2>
+  <p>Digital distortion in multiple flavors — ambient CSS glitch, hover-triggered corruption, scrolling scanlines, and chromatic aberration.</p>
+  <div class="arrow"></div>
+</div>
+
+<div class="demo-block"><div class="demo-label"><span></span>Ambient glitch — always subtly active</div>
+  <div class="glitch-text" data-text="GLITCH">GLITCH</div>
+</div>
+
+<div class="demo-block"><div class="demo-label"><span></span>Hover to trigger corruption burst</div>
+  <div style="display:flex;flex-wrap:wrap;gap:1.5rem">
+    <div class="glitch-btn" data-glitch>
+      <span>HOVER ME</span>
+      <div class="glitch-clone" style="color:var(--accent)">HOVER ME</div>
+      <div class="glitch-clone" style="color:var(--accent3)">HOVER ME</div>
+    </div>
+    <div class="glitch-btn" data-glitch>
+      <span>CORRUPT</span>
+      <div class="glitch-clone" style="color:var(--accent2)">CORRUPT</div>
+      <div class="glitch-clone" style="color:#f39c12">CORRUPT</div>
+    </div>
+    <div class="glitch-btn" data-glitch>
+      <span>BREAK IT</span>
+      <div class="glitch-clone" style="color:var(--accent)">BREAK IT</div>
+      <div class="glitch-clone" style="color:var(--accent3)">BREAK IT</div>
+    </div>
+  </div>
+</div>
+
+<div class="demo-block"><div class="demo-label"><span></span>Scrolling scanline overlay</div>
+  <div class="scan-wrap">
+    <div class="scan-text">DISTORTION</div>
+  </div>
+</div>
+
+<div class="demo-block" id="chroma-section"><div class="demo-label"><span></span>Chromatic aberration — scroll to split</div>
+  <div class="chroma-wrap" id="chroma">
+    <div class="chroma-base">SYSTEM ERROR</div>
+    <div class="chroma-layer" id="ch-r" style="color:rgba(255,50,50,.7)">SYSTEM ERROR</div>
+    <div class="chroma-layer" id="ch-b" style="color:rgba(50,50,255,.7)">SYSTEM ERROR</div>
+  </div>
+</div>
+
+<div style="height:30vh"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// ── Hover glitch: rAF-based, not setInterval ──
+document.querySelectorAll('[data-glitch]').forEach(btn => {
+  const clones = btn.querySelectorAll('.glitch-clone');
+  let hovering = false;
+  let rafId = null;
+
+  function glitchFrame() {
+    if (!hovering) return;
+    clones.forEach(clone => {
+      const x = (Math.random() - 0.5) * 16;
+      const y = (Math.random() - 0.5) * 6;
+      const clipTop = Math.random() * 70;
+      const clipHeight = 10 + Math.random() * 30;
+      clone.style.opacity = '0.8';
+      clone.style.transform = `translate(${x}px, ${y}px)`;
+      clone.style.clipPath = `inset(${clipTop}% 0 ${100 - clipTop - clipHeight}% 0)`;
+    });
+    // Throttle to ~20fps for the jittery glitch look (not every frame)
+    setTimeout(() => { rafId = requestAnimationFrame(glitchFrame); }, 50);
+  }
+
+  btn.addEventListener('mouseenter', () => {
+    hovering = true;
+    glitchFrame();
+  });
+  btn.addEventListener('mouseleave', () => {
+    hovering = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    clones.forEach(clone => {
+      clone.style.opacity = '0';
+      clone.style.transform = 'translate(0,0)';
+      clone.style.clipPath = 'inset(0)';
+    });
+  });
+});
+
+// ── Chromatic aberration: smooth scrubbed split, not random flicker ──
+const chR = document.getElementById('ch-r');
+const chB = document.getElementById('ch-b');
+
+// Scrub the RGB offset — pinned so the effect completes in view
+gsap.timeline({
+  scrollTrigger: {
+    trigger: '#chroma-section',
+    start: 'top 10%',
+    end: '+=400',
+    scrub: 0.2,
+    pin: true,
+    pinSpacing: true,
+  }
+})
+.fromTo(chR, { x: 0, y: 0, opacity: 0 }, { x: -8, y: 3, opacity: 0.7, ease: 'none' }, 0)
+.fromTo(chB, { x: 0, y: 0, opacity: 0 }, { x: 8, y: -2, opacity: 0.7, ease: 'none' }, 0);
+</script></body></html>

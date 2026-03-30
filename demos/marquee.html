@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Marquee</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  .mq-section{padding:4rem 0;border-bottom:1px solid var(--border)}
+  .mq-wrap{overflow:hidden;padding:2.5rem 0}
+  .mq-row{display:flex;width:max-content;gap:2rem}
+  .mq-item{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,5vw,4rem);font-weight:700;text-transform:uppercase;white-space:nowrap}
+  .mq-item.stroke{color:transparent;-webkit-text-stroke:1px var(--border)}
+  .mq-dot{color:var(--accent)}
+  .mq-note{padding:1.5rem 4rem;font-size:.75rem;color:var(--muted);line-height:1.6;max-width:600px}
+</style></head><body>
+
+<div class="demo-intro">
+  <h2>Marquee / Ticker</h2>
+  <p>Infinite horizontal text loops. They run continuously, but scroll fast and watch them accelerate with your scroll velocity.</p>
+  <div class="arrow"></div>
+</div>
+
+<div class="mq-section">
+  <div class="mq-note">These two rows move in opposite directions. Try scrolling fast — they speed up with your scroll velocity, then ease back to normal speed.</div>
+  <div class="mq-wrap"><div class="mq-row" data-speed="1">
+    <span class="mq-item">Design</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item stroke">Develop</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item">Animate</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item stroke">Launch</span><span class="mq-item mq-dot">&bull;</span>
+    <span class="mq-item">Design</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item stroke">Develop</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item">Animate</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item stroke">Launch</span><span class="mq-item mq-dot">&bull;</span>
+  </div></div>
+  <div class="mq-wrap"><div class="mq-row" data-speed="-0.7">
+    <span class="mq-item stroke">Motion</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item">Interaction</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item stroke">Parallax</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item">Scroll</span><span class="mq-item mq-dot">&bull;</span>
+    <span class="mq-item stroke">Motion</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item">Interaction</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item stroke">Parallax</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item">Scroll</span><span class="mq-item mq-dot">&bull;</span>
+  </div></div>
+</div>
+
+<div class="mq-section">
+  <div class="mq-note">Colored variation with a third row. Each row has a different base speed.</div>
+  <div class="mq-wrap"><div class="mq-row" data-speed="1.2">
+    <span class="mq-item" style="color:var(--accent)">Creative</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item stroke">Studio</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item" style="color:var(--accent2)">Digital</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item stroke">Agency</span><span class="mq-item mq-dot">&bull;</span>
+    <span class="mq-item" style="color:var(--accent)">Creative</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item stroke">Studio</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item" style="color:var(--accent2)">Digital</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item stroke">Agency</span><span class="mq-item mq-dot">&bull;</span>
+  </div></div>
+  <div class="mq-wrap"><div class="mq-row" data-speed="-0.5">
+    <span class="mq-item" style="color:var(--accent3)">Build</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item stroke">Ship</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item" style="color:var(--accent3)">Iterate</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item stroke">Repeat</span><span class="mq-item mq-dot">&bull;</span>
+    <span class="mq-item" style="color:var(--accent3)">Build</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item stroke">Ship</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item" style="color:var(--accent3)">Iterate</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item stroke">Repeat</span><span class="mq-item mq-dot">&bull;</span>
+  </div></div>
+  <div class="mq-wrap"><div class="mq-row" data-speed="1.8">
+    <span class="mq-item" style="color:#f39c12">Fast</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item stroke">Track</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item" style="color:#f39c12">Fast</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item stroke">Track</span><span class="mq-item mq-dot">&bull;</span>
+    <span class="mq-item" style="color:#f39c12">Fast</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item stroke">Track</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item" style="color:#f39c12">Fast</span><span class="mq-item mq-dot">&bull;</span><span class="mq-item stroke">Track</span><span class="mq-item mq-dot">&bull;</span>
+  </div></div>
+</div>
+
+<!-- Tall spacer so there's lots of room to scroll fast and see the velocity effect -->
+<div style="height:300vh;display:flex;align-items:center;justify-content:center">
+  <div style="text-align:center">
+    <p style="font-size:.75rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase">Scroll fast through this space</p>
+    <p style="font-size:.75rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:.5rem">and watch the marquees above accelerate</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+document.querySelectorAll('.mq-row').forEach(row => {
+  const speed = parseFloat(row.dataset.speed)||1;
+  const dir = speed>0?-50:0, from = speed>0?0:-50;
+  const tween = gsap.fromTo(row, {xPercent:from}, {xPercent:dir, ease:'none', duration:20/Math.abs(speed), repeat:-1});
+
+  // Scroll velocity multiplier — more dramatic effect
+  ScrollTrigger.create({
+    start:0, end:'max',
+    onUpdate: s => {
+      const boost = 1 + Math.abs(s.getVelocity()) / 600; // much stronger response
+      gsap.to(tween, {timeScale: Math.min(boost, 8), duration:.4, ease:'power2.out'});
+    }
+  });
+});
+</script></body></html>

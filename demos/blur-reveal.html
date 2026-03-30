@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Blur Reveal</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  .blur-text{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:700;line-height:1.15;letter-spacing:-.02em}
+  .blur-sub{font-size:1rem;color:var(--muted);line-height:1.7;max-width:550px;margin-top:1.5rem}
+  .blur-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:3rem;max-width:500px;
+  }
+  .blur-card h3{font-size:1.2rem;font-weight:600;margin-bottom:.5rem}
+  .blur-card p{font-size:.85rem;color:var(--muted);line-height:1.6}
+</style></head><body>
+<div class="demo-intro">
+  <h2>Blur to Focus</h2>
+  <p>Content transitions from heavily blurred to sharp focus as it enters the viewport. Creates a dreamy, cinematic entrance.</p>
+  <div class="arrow"></div>
+</div>
+<div class="demo-block"><div class="demo-label"><span></span>Text sharpens on scroll</div>
+  <div class="blur-text blur-target">Clarity emerges from the noise.</div>
+</div>
+<div class="demo-block"><div class="demo-label"><span></span>With supporting text</div>
+  <div class="blur-text blur-target">See what matters.</div>
+  <div class="blur-sub blur-target">Strip away the unnecessary until only the essential remains. Focus is not about adding — it's about revealing what was always there.</div>
+</div>
+<div class="demo-block"><div class="demo-label"><span></span>Works on cards too</div>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;max-width:700px">
+    <div class="blur-card blur-target"><h3>Performance</h3><p>GPU-accelerated blur with will-change for smooth 60fps transitions.</p></div>
+    <div class="blur-card blur-target"><h3>Cinematic</h3><p>Mimics camera rack focus for a filmic, premium feel.</p></div>
+  </div>
+</div>
+<div class="demo-block"><div class="demo-label"><span></span>Combined with fade and slide</div>
+  <div class="blur-text blur-slide">Everything in focus.</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+document.querySelectorAll('.blur-target').forEach(el => {
+  gsap.from(el, {
+    filter:'blur(20px)', opacity:0, duration:1.2, ease:'power2.out',
+    scrollTrigger:{ trigger:el, start:'top 85%', end:'top 20%', toggleActions:'play reverse play reverse' }
+  });
+});
+document.querySelectorAll('.blur-slide').forEach(el => {
+  gsap.from(el, {
+    filter:'blur(25px)', opacity:0, y:60, scale:0.95, duration:1.4, ease:'power3.out',
+    scrollTrigger:{ trigger:el, start:'top 85%', end:'top 20%', toggleActions:'play reverse play reverse' }
+  });
+});
+</script></body></html>

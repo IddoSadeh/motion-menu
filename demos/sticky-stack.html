@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Sticky Stack</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  .sticky-section{position:relative}
+  .sticky-panel{
+    position:sticky;top:0;height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    padding:4rem;will-change:transform;
+  }
+  .sticky-panel-inner{
+    max-width:700px;width:100%;padding:4rem;
+    border-radius:var(--radius);border:1px solid var(--border);
+  }
+  .sticky-panel-inner h3{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.5rem,3vw,2.5rem);font-weight:700;margin-bottom:1rem}
+  .sticky-panel-inner p{font-size:.9rem;color:var(--muted);line-height:1.7}
+  .sticky-panel-inner .num{font-family:'Space Grotesk',sans-serif;font-size:5rem;font-weight:700;opacity:.08;margin-bottom:1rem}
+</style></head><body>
+<div class="demo-intro">
+  <h2>Sticky Stack</h2>
+  <p>Sections stick to the top and stack as you scroll, with each new section sliding over the previous. Creates a layered, app-like feel.</p>
+  <div class="arrow"></div>
+</div>
+<div class="sticky-section">
+  <div class="sticky-panel" style="z-index:1">
+    <div class="sticky-panel-inner" style="background:linear-gradient(135deg,rgba(108,92,231,.15),var(--surface))">
+      <div class="num">01</div><h3>Discovery</h3>
+      <p>We start by understanding your brand, your audience, and the story you want to tell. Every great animation begins with a clear purpose.</p>
+    </div>
+  </div>
+  <div class="sticky-panel" style="z-index:2">
+    <div class="sticky-panel-inner" style="background:linear-gradient(135deg,rgba(0,206,201,.15),var(--surface))">
+      <div class="num">02</div><h3>Prototyping</h3>
+      <p>Motion concepts come to life as interactive prototypes. We test timing, easing, and choreography until every detail feels right.</p>
+    </div>
+  </div>
+  <div class="sticky-panel" style="z-index:3">
+    <div class="sticky-panel-inner" style="background:linear-gradient(135deg,rgba(253,121,168,.15),var(--surface))">
+      <div class="num">03</div><h3>Production</h3>
+      <p>Clean, performant code. GSAP timelines, ScrollTrigger integration, and responsive adaptation across every viewport.</p>
+    </div>
+  </div>
+  <div class="sticky-panel" style="z-index:4">
+    <div class="sticky-panel-inner" style="background:linear-gradient(135deg,rgba(243,156,18,.15),var(--surface))">
+      <div class="num">04</div><h3>Polish</h3>
+      <p>The last 10% makes all the difference. We refine easing curves, tune delays, and stress-test on real devices until it feels effortless.</p>
+    </div>
+  </div>
+</div>
+<div style="height:40vh"></div>
+</body></html>

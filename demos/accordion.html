@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Accordion</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  .accordion{max-width:700px}
+  .acc-item{border-bottom:1px solid var(--border);overflow:hidden}
+  .acc-header{padding:1.5rem 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:500;font-size:1.05rem}
+  .acc-icon{width:28px;height:28px;position:relative;flex-shrink:0}
+  .acc-icon::before,.acc-icon::after{content:'';position:absolute;background:var(--text);top:50%;left:50%;transform:translate(-50%,-50%);transition:transform .4s ease}
+  .acc-icon::before{width:14px;height:1px}
+  .acc-icon::after{width:1px;height:14px}
+  .acc-item.open .acc-icon::after{transform:translate(-50%,-50%) rotate(90deg)}
+  .acc-body{height:0;overflow:hidden}
+  .acc-body-inner{padding:0 0 1.5rem;font-size:.85rem;color:var(--muted);line-height:1.7}
+</style></head><body>
+<div class="demo-intro">
+  <h2>Smooth Accordion</h2>
+  <p>Content panels expand and collapse with spring-like easing. Click any header to interact.</p>
+  <div class="arrow"></div>
+</div>
+<div class="demo-block"><div class="demo-label"><span></span>Click to expand / collapse</div>
+  <div class="accordion">
+    <div class="acc-item"><div class="acc-header">What libraries power these animations?<div class="acc-icon"></div></div><div class="acc-body"><div class="acc-body-inner">GSAP with ScrollTrigger for scroll-driven animations, Lenis for smooth scrolling, and Three.js for 3D. All loaded via CDN.</div></div></div>
+    <div class="acc-item"><div class="acc-header">Can these work with React or Vue?<div class="acc-icon"></div></div><div class="acc-body"><div class="acc-body-inner">Yes. GSAP integrates with any framework. Use useEffect/onMounted hooks to initialize, and clean up ScrollTriggers on unmount.</div></div></div>
+    <div class="acc-item"><div class="acc-header">How does smooth scrolling work?<div class="acc-icon"></div></div><div class="acc-body"><div class="acc-body-inner">Lenis intercepts native scroll and applies linear interpolation (lerp) for buttery-smooth momentum. It syncs with ScrollTrigger.</div></div></div>
+    <div class="acc-item"><div class="acc-header">Are these animations performant?<div class="acc-icon"></div></div><div class="acc-body"><div class="acc-body-inner">Yes. GSAP uses transforms and opacity which are GPU-accelerated. Avoid animating layout properties like width or height.</div></div></div>
+  </div>
+</div>
+<div class="demo-block"><div class="demo-label"><span></span>Another example set</div>
+  <div class="accordion">
+    <div class="acc-item"><div class="acc-header">What is the cost?<div class="acc-icon"></div></div><div class="acc-body"><div class="acc-body-inner">Pricing depends on the scope and number of animations selected. We offer packages starting from a single page build.</div></div></div>
+    <div class="acc-item"><div class="acc-header">How long does development take?<div class="acc-icon"></div></div><div class="acc-body"><div class="acc-body-inner">A typical animated landing page takes 2-4 weeks from design approval to deployment, depending on complexity.</div></div></div>
+    <div class="acc-item"><div class="acc-header">Do you provide the source code?<div class="acc-icon"></div></div><div class="acc-body"><div class="acc-body-inner">Yes. You receive clean, documented source code that your team can maintain and extend independently.</div></div></div>
+    <div class="acc-item"><div class="acc-header">What about mobile performance?<div class="acc-icon"></div></div><div class="acc-body"><div class="acc-body-inner">All animations are tested on mobile devices. We disable expensive effects on low-power devices and reduce particle counts automatically.</div></div></div>
+  </div>
+</div>
+<div style="height:40vh"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+document.querySelectorAll('.accordion').forEach(acc => {
+  acc.querySelectorAll('.acc-item').forEach(item => {
+    const header = item.querySelector('.acc-header');
+    const body = item.querySelector('.acc-body');
+    const inner = item.querySelector('.acc-body-inner');
+    header.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      acc.querySelectorAll('.acc-item').forEach(o => {
+        o.classList.remove('open');
+        gsap.to(o.querySelector('.acc-body'), {height:0, duration:.5, ease:'power3.inOut'});
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        gsap.to(body, {height:inner.offsetHeight, duration:.5, ease:'power3.inOut'});
+      }
+    });
+  });
+});
+</script></body></html>

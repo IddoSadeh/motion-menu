@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Text Highlight</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  .hl-viewport{
+    height:100vh;display:flex;flex-direction:column;justify-content:center;
+    padding:4rem;
+  }
+  .hl-block{font-size:clamp(1.3rem,3vw,2rem);font-weight:400;line-height:1.8;max-width:750px}
+  .hl-block span{color:var(--muted);transition:color .3s}
+  .hl-block span.lit{color:var(--text)}
+</style></head><body>
+<div class="demo-intro">
+  <h2>Scroll-Linked Highlight</h2>
+  <p>Words illuminate as you scroll, like a reading progress indicator. The section pins so every word gets its moment.</p>
+  <div class="arrow"></div>
+</div>
+
+<div class="hl-viewport">
+  <div class="demo-label"><span></span>Scroll to highlight each word</div>
+  <p class="hl-block">Animation is not decoration. It is the connective tissue of an interface, the invisible hand that guides a visitor from curiosity to understanding. When done right, it feels effortless and disappears into the experience.</p>
+</div>
+
+<div class="hl-viewport">
+  <div class="demo-label"><span></span>Second paragraph</div>
+  <p class="hl-block">The rhythm of a page matters. Scroll-linked highlighting lets the reader feel the pace of your message, turning passive reading into an active journey where each word earns its moment in the spotlight.</p>
+</div>
+
+<div class="hl-viewport">
+  <div class="demo-label"><span></span>Third paragraph</div>
+  <p class="hl-block">Think of it as a reading companion. As the viewport moves, meaning unfolds progressively. This technique works beautifully for manifestos, value propositions, and storytelling sections on landing pages.</p>
+</div>
+
+<div style="height:30vh"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+document.querySelectorAll('.hl-viewport').forEach(vp => {
+  const block = vp.querySelector('.hl-block');
+  if (!block) return;
+
+  block.innerHTML = block.textContent.trim().split(/\s+/).map(w => `<span>${w} </span>`).join('');
+  const words = block.querySelectorAll('span');
+  const wordCount = words.length;
+
+  // Pin the section, give enough scroll room for every word to light up
+  ScrollTrigger.create({
+    trigger: vp,
+    start: 'top 10%',
+    end: `+=${wordCount * 20}`, // ~20px of scroll per word
+    scrub: 0.2,
+    pin: true,
+    pinSpacing: true,
+    onUpdate: self => {
+      const i = Math.floor(self.progress * wordCount);
+      words.forEach((w, idx) => w.classList.toggle('lit', idx <= i));
+    }
+  });
+});
+</script></body></html>

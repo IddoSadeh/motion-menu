@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Split Screen</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  .split-block{height:400px;border-radius:var(--radius);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+  .split-left,.split-right{position:absolute;top:0;width:50%;height:100%;display:flex;align-items:center;justify-content:center;will-change:transform}
+  .split-left{left:0}
+  .split-right{right:0}
+  .split-center{position:relative;z-index:2;text-align:center}
+  .split-center h3{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.5rem,3vw,2.5rem);font-weight:700}
+  .split-center p{font-size:.8rem;color:var(--muted);margin-top:.5rem}
+  .split-half-label{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:600;color:rgba(255,255,255,.7)}
+</style></head><body>
+<div class="demo-intro">
+  <h2>Split Screen Reveal</h2>
+  <p>Two halves slide apart to reveal content underneath — like opening curtains on a stage.</p>
+  <div class="arrow"></div>
+</div>
+<div class="demo-block"><div class="demo-label"><span></span>Horizontal split</div>
+  <div class="split-block" style="background:var(--bg)">
+    <div class="split-left" style="background:var(--accent)" data-dir="left"><span class="split-half-label">Before</span></div>
+    <div class="split-right" style="background:var(--accent)" data-dir="right"><span class="split-half-label">After</span></div>
+    <div class="split-center"><h3>Revealed Content</h3><p>Hidden until the curtains open</p></div>
+  </div>
+</div>
+<div class="demo-block"><div class="demo-label"><span></span>With different colors</div>
+  <div class="split-block" style="background:var(--bg)">
+    <div class="split-left" style="background:var(--accent3)" data-dir="left"><span class="split-half-label">Design</span></div>
+    <div class="split-right" style="background:var(--accent2)" data-dir="right"><span class="split-half-label">Code</span></div>
+    <div class="split-center"><h3>Where They Meet</h3><p>The intersection of craft and engineering</p></div>
+  </div>
+</div>
+<div class="demo-block"><div class="demo-label"><span></span>Vertical split (top/bottom)</div>
+  <div class="split-block" style="background:var(--bg)">
+    <div style="position:absolute;top:0;left:0;width:100%;height:50%;background:#f39c12;display:flex;align-items:center;justify-content:center;will-change:transform" data-dir="up"><span class="split-half-label">Above</span></div>
+    <div style="position:absolute;bottom:0;left:0;width:100%;height:50%;background:#a29bfe;display:flex;align-items:center;justify-content:center;will-change:transform" data-dir="down"><span class="split-half-label">Below</span></div>
+    <div class="split-center"><h3>Unveiled</h3><p>Vertical reveal adds variety</p></div>
+  </div>
+</div>
+<div class="demo-block"><div class="demo-label"><span></span>Diagonal split with rotation</div>
+  <div class="split-block" style="background:var(--bg)">
+    <div class="split-left" style="background:linear-gradient(135deg,#0f0c29,#302b63)" data-dir="left" data-rotate="1"><span class="split-half-label">Past</span></div>
+    <div class="split-right" style="background:linear-gradient(135deg,#302b63,#24243e)" data-dir="right" data-rotate="1"><span class="split-half-label">Future</span></div>
+    <div class="split-center"><h3>The Present</h3><p>With a subtle rotation twist</p></div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+document.querySelectorAll('[data-dir]').forEach(el => {
+  const dir = el.dataset.dir;
+  const rotate = el.dataset.rotate ? 3 : 0;
+  const props = {
+    left:  { xPercent: -105, rotation: -rotate },
+    right: { xPercent: 105, rotation: rotate },
+    up:    { yPercent: -105, rotation: 0 },
+    down:  { yPercent: 105, rotation: 0 },
+  }[dir];
+  gsap.to(el, {
+    ...props, duration: 1.2, ease: 'power3.inOut',
+    scrollTrigger: { trigger: el.closest('.split-block'), start: 'top 75%', end: 'top 15%', toggleActions: 'play reverse play reverse' }
+  });
+});
+</script></body></html>

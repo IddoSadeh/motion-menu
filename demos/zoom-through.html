@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Zoom Through</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  .zoom-viewport{
+    height:100vh;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;position:relative;
+  }
+  .zoom-layer{
+    position:absolute;display:flex;align-items:center;justify-content:center;
+    will-change:transform,opacity;opacity:0;
+  }
+  .zoom-layer h2{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    text-transform:uppercase;white-space:nowrap;
+  }
+  .zoom-ring{
+    position:absolute;border-radius:50%;
+    will-change:transform,opacity;opacity:0;
+  }
+</style></head><body>
+<div class="demo-intro" style="height:40vh">
+  <h2>Zoom Through</h2>
+  <p>Scroll to fly through layers. Each word fades in, holds, then rushes past you. The view stays pinned so you see every layer.</p>
+  <div class="arrow"></div>
+</div>
+
+<div class="zoom-viewport" id="zoom1">
+  <div class="zoom-ring" style="width:80px;height:80px;border:1px solid var(--accent)"></div>
+  <div class="zoom-ring" style="width:200px;height:200px;border:1px solid var(--accent2)"></div>
+  <div class="zoom-ring" style="width:380px;height:380px;border:1px solid var(--accent3)"></div>
+
+  <div class="zoom-layer"><h2 style="font-size:clamp(1.2rem,2.5vw,1.8rem);color:var(--muted);letter-spacing:.2em">Begin</h2></div>
+  <div class="zoom-layer"><h2 style="font-size:clamp(2rem,4vw,3rem);color:var(--accent)">Layer One</h2></div>
+  <div class="zoom-layer"><h2 style="font-size:clamp(2.5rem,5vw,4rem);color:var(--accent2)">Deeper</h2></div>
+  <div class="zoom-layer"><h2 style="font-size:clamp(3rem,6vw,5rem);color:var(--accent3)">Further</h2></div>
+  <div class="zoom-layer"><h2 style="font-size:clamp(3.5rem,7vw,6rem);color:var(--text)">Arrival</h2></div>
+</div>
+
+<div style="height:10vh"></div>
+
+<div class="zoom-viewport" id="zoom2" style="background:radial-gradient(circle,rgba(108,92,231,.05),transparent 70%)">
+  <div class="zoom-ring" style="width:120px;height:120px;border:1px solid var(--accent3)"></div>
+  <div class="zoom-ring" style="width:300px;height:300px;border:1px solid #f39c12"></div>
+
+  <div class="zoom-layer"><h2 style="font-size:clamp(1.2rem,2.5vw,1.8rem);color:var(--muted);letter-spacing:.2em">Journey</h2></div>
+  <div class="zoom-layer"><h2 style="font-size:clamp(2rem,4vw,3.5rem);color:#f39c12">Through</h2></div>
+  <div class="zoom-layer"><h2 style="font-size:clamp(2.5rem,5vw,4.5rem);color:var(--accent)">Space</h2></div>
+  <div class="zoom-layer"><h2 style="font-size:clamp(3.5rem,7vw,6rem);color:var(--text)">And Time</h2></div>
+</div>
+
+<div style="height:30vh"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+document.querySelectorAll('.zoom-viewport').forEach(vp => {
+  const layers = vp.querySelectorAll('.zoom-layer');
+  const rings = vp.querySelectorAll('.zoom-ring');
+  const n = layers.length;
+
+  gsap.set(layers, { scale: 0.5, opacity: 0 });
+
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: vp,
+      start: 'top 10%',
+      end: `+=${n * 400}`, // 400px of scroll per layer
+      scrub: 0.3,
+      pin: true,
+      pinSpacing: true,
+    }
+  });
+
+  // Each layer: fade in → hold → zoom past
+  layers.forEach((layer, i) => {
+    tl.to(layer, { scale: 1, opacity: 1, duration: 0.15, ease: 'power1.out' }, i);
+    if (i < n - 1) {
+      tl.to(layer, { scale: 3.5, opacity: 0, duration: 0.3, ease: 'power2.in' }, i + 0.7);
+    }
+  });
+
+  // Rings: gentle continuous expansion
+  rings.forEach((ring, i) => {
+    tl.to(ring, { opacity: 0.15, duration: 0.5 }, i * 0.3);
+    tl.to(ring, { scale: 2 + i, duration: n, ease: 'none' }, 0);
+    tl.to(ring, { opacity: 0, duration: 0.3 }, n - 0.3);
+  });
+});
+</script></body></html>

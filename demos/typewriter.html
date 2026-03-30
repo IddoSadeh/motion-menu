@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Typewriter</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  .tw{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,4vw,3.5rem);font-weight:700;line-height:1.3;min-height:2em}
+  .tw .cursor{display:inline-block;width:3px;height:1em;background:var(--accent);margin-left:4px;vertical-align:text-bottom;animation:blink-cursor .7s steps(1) infinite}
+  @keyframes blink-cursor{0%,100%{opacity:1}50%{opacity:0}}
+  .tw-sub{font-size:clamp(1rem,2vw,1.3rem);font-weight:300;color:var(--muted);line-height:1.7;max-width:600px;margin-top:1rem;min-height:3em}
+  .tw-multi{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,5vw,4rem);font-weight:700}
+  .tw-multi .cursor{display:inline-block;width:4px;height:1em;background:var(--accent3);margin-left:4px;vertical-align:text-bottom;animation:blink-cursor .7s steps(1) infinite}
+</style></head><body>
+<div class="demo-intro">
+  <h2>Typewriter Effect</h2>
+  <p>Text types out character by character with a blinking cursor. Can type, pause, delete, and retype new words.</p>
+  <div class="arrow"></div>
+</div>
+<div class="demo-block"><div class="demo-label"><span></span>Simple type-on</div>
+  <div class="tw" data-lines='["We build experiences."]'></div>
+</div>
+<div class="demo-block"><div class="demo-label"><span></span>Cycling through multiple phrases</div>
+  <div class="tw-multi" data-lines='["designers.","developers.","dreamers.","builders."]' data-prefix="We are "></div>
+</div>
+<div class="demo-block"><div class="demo-label"><span></span>With a subtitle that types after</div>
+  <div class="tw" data-lines='["Craft with intention."]'></div>
+  <div class="tw-sub" data-lines='["Every pixel, every transition, every interaction — designed to tell a story that static design never could."]'></div>
+</div>
+<div class="demo-block"><div class="demo-label"><span></span>Rapid cycling</div>
+  <div class="tw-multi" data-lines='["GSAP","Three.js","Lenis","ScrollTrigger","WebGL"]' data-prefix="Powered by " data-speed="fast"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+class Typewriter {
+  constructor(el) {
+    this.el = el;
+    this.lines = JSON.parse(el.dataset.lines);
+    this.prefix = el.dataset.prefix || '';
+    this.fast = el.dataset.speed === 'fast';
+    this.cursor = document.createElement('span');
+    this.cursor.className = 'cursor';
+    this.lineIdx = 0;
+    this.running = false;
+  }
+  async type(text) {
+    for (let i = 0; i <= text.length; i++) {
+      this.el.textContent = this.prefix + text.slice(0, i);
+      this.el.appendChild(this.cursor);
+      await this.wait(this.fast ? 40 : 60 + Math.random() * 40);
+    }
+  }
+  async erase(text) {
+    for (let i = text.length; i >= 0; i--) {
+      this.el.textContent = this.prefix + text.slice(0, i);
+      this.el.appendChild(this.cursor);
+      await this.wait(this.fast ? 25 : 35);
+    }
+  }
+  wait(ms) { return new Promise(r => setTimeout(r, ms)); }
+  async play() {
+    if (this.running) return;
+    this.running = true;
+    while (this.running) {
+      const line = this.lines[this.lineIdx % this.lines.length];
+      await this.type(line);
+      await this.wait(this.lines.length > 1 ? (this.fast ? 800 : 1500) : 99999);
+      if (this.lines.length > 1 && this.running) {
+        await this.erase(line);
+        await this.wait(300);
+        this.lineIdx++;
+      }
+    }
+  }
+  reset() {
+    this.running = false;
+    this.el.textContent = '';
+    this.lineIdx = 0;
+  }
+}
+document.querySelectorAll('[data-lines]').forEach(el => {
+  const tw = new Typewriter(el);
+  ScrollTrigger.create({
+    trigger: el, start: 'top 80%', end: 'top 10%',
+    onEnter: () => tw.play(),
+    onLeaveBack: () => tw.reset(),
+  });
+});
+</script></body></html>
